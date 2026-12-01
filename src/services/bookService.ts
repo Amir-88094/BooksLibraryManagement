@@ -9,7 +9,6 @@ interface BookResponse {
         totalPages: number;
     };
 }
-
 interface ReviewResponse {
     content: ReviewModel[];
     page: {
@@ -96,6 +95,33 @@ export const bookService = {
        }
        return await response.json();
 
+    },
+    
+    async checkoutBooks(bookId: string):Promise<BookModel> {
+        const response = await fetchWithAuth(`${BASE_URL}/api/checkouts`, {
+            method: "POST",
+            headers: {
+                "Content-type": "application/json"
+            },
+            body: JSON.stringify({bookId : parseInt(bookId)})
+        })
+
+        if(!response){
+            throw new Error("Failed to checkout books")
+        }
+        return response.json();
+    },
+    async checkCheckoutStatus(bookId: string):Promise<{isCheckOut: boolean}>{
+      const response = await fetchWithAuth(`${BASE_URL}/checkouts/status/${bookId}`)
+
+      if(!response.ok){
+        throw new Error('Failed to get checkout');
+      }
+      return response.json();
     }
+
+
+
+
 
 }
