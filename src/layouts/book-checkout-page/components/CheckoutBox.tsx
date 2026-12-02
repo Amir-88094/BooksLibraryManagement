@@ -9,7 +9,7 @@ interface CheckoutBoxProps{
   onBookUpdate: (book: BookModel) => void
 }
 
-export const CheckoutBox: React.FC<{CheckoutBoxProps}> = ({
+export const CheckoutBox: React.FC<CheckoutBoxProps> = ({
    book,
    onBookUpdate,
 }) => {
