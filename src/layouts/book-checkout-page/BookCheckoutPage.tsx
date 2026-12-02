@@ -80,7 +80,7 @@ const [rating, setRating] = useState<number>(0.0);
               <p className="lead">{book?.description}</p>
             </div>
           </div>
-           <CheckoutBox book={book} />
+           <CheckoutBox CheckoutBoxProps={{ book }} />
         </div>
         <hr />
         <LatestReview reviews={reviews} bookId={book?.id} />
@@ -105,7 +105,7 @@ const [rating, setRating] = useState<number>(0.0);
             <p className="lead">Luv2code Description</p>
           </div>
         </div>
-        <CheckoutBox book={book} />
+        <CheckoutBox CheckoutBoxProps={{ book }} />
         <hr />
          <LatestReview reviews={reviews} bookId={book?.id} />
       </div>
