@@ -22,7 +22,8 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 
 const keycloak = new Keycloak({
-    url: "http://localhost:8081",
+    url: "https://keycloak-production-c4b79eb8.up.railway.app",
+    // Local:- http://localhost:8081
     realm: "LibraryKeycloak",
     clientId: "public-client",
 })
